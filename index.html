@@ -265,7 +265,7 @@
             bottom: calc(24px + env(safe-area-inset-bottom));
             left: 0;
             width: 100%;
-            padding: 0 22px;
+            padding: 0 18px;
             display: none;
             justify-content: space-between;
             align-items: flex-end;
@@ -275,14 +275,15 @@
 
         .move-pad {
             display: flex;
-            gap: 14px;
+            gap: 34px;
             pointer-events: auto;
+            touch-action: none;
         }
 
         .touch-btn {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
+            width: 74px;
+            height: 74px;
+            border-radius: 20px;
             background: rgba(0, 245, 212, 0.18);
             border: 2.5px solid rgba(0, 245, 212, 0.65);
             color: #ffffff;
@@ -293,7 +294,7 @@
             align-items: center;
             backdrop-filter: blur(4px);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
-            touch-action: manipulation;
+            touch-action: none;
             cursor: pointer;
             transition: transform 0.08s, background 0.08s;
         }
@@ -304,8 +305,9 @@
         }
 
         #btn-jump {
-            width: 86px;
-            height: 86px;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
             background: rgba(255, 183, 3, 0.25);
             border-color: rgba(255, 183, 3, 0.85);
             color: #ffd166;
@@ -470,7 +472,7 @@
 
         <!-- 모바일/터치 전용 하단 조작 버튼 -->
         <div id="mobile-controls">
-            <div class="move-pad">
+            <div class="move-pad" id="move-pad">
                 <button type="button" class="touch-btn" id="btn-left" aria-label="왼쪽 이동">◀</button>
                 <button type="button" class="touch-btn" id="btn-right" aria-label="오른쪽 이동">▶</button>
             </div>
@@ -1112,6 +1114,7 @@
         const jumpIndicator = document.getElementById('jump-indicator');
         const zoneBanner = document.getElementById('zone-banner');
         const mobileControls = document.getElementById('mobile-controls');
+        const movePad = document.getElementById('move-pad');
         const btnLeft = document.getElementById('btn-left');
         const btnRight = document.getElementById('btn-right');
         const btnJump = document.getElementById('btn-jump');
@@ -1284,23 +1287,47 @@
             }
         });
 
-        function bindHoldButton(btn, setter) {
-            btn.addEventListener('pointerdown', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setter(true);
-            });
-            const release = (e) => {
-                e.preventDefault();
-                setter(false);
-            };
-            btn.addEventListener('pointerup', release);
-            btn.addEventListener('pointercancel', release);
-            btn.addEventListener('pointerleave', release);
+        let padPointerId = null;
+
+        function updatePadByClientX(clientX) {
+            const leftRect = btnLeft.getBoundingClientRect();
+            const rightRect = btnRight.getBoundingClientRect();
+            const midX = (leftRect.right + rightRect.left) / 2;
+
+            if (clientX < midX) {
+                setHoldRight(false);
+                setHoldLeft(true);
+            } else {
+                setHoldLeft(false);
+                setHoldRight(true);
+            }
         }
 
-        bindHoldButton(btnLeft, setHoldLeft);
-        bindHoldButton(btnRight, setHoldRight);
+        movePad.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            padPointerId = e.pointerId;
+            if (movePad.setPointerCapture) {
+                try { movePad.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            updatePadByClientX(e.clientX);
+        });
+
+        movePad.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== padPointerId) return;
+            e.preventDefault();
+            updatePadByClientX(e.clientX);
+        });
+
+        const releaseMovePad = (e) => {
+            if (padPointerId !== null && e.pointerId !== padPointerId) return;
+            padPointerId = null;
+            setHoldLeft(false);
+            setHoldRight(false);
+        };
+
+        movePad.addEventListener('pointerup', releaseMovePad);
+        movePad.addEventListener('pointercancel', releaseMovePad);
 
         btnJump.addEventListener('pointerdown', (e) => {
             e.preventDefault();
