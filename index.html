@@ -1128,13 +1128,13 @@
         let laneMoveTimer = 0;
         const laneMoveDelay = 10;
 
-        // 난이도 하향 조정된 수치
-        const BASE_OBS_SPEED = 0.60;
-        const MAX_OBS_SPEED = 1.40;
-        const SPEED_STEP = 0.005;
-        const BASE_SPAWN_INTERVAL = 64;
-        const MIN_SPAWN_INTERVAL = 34;
-        const SPAWN_STEP = 0.25;
+        // 속도 쾌적 + 패턴 공정 밸런스
+        const BASE_OBS_SPEED = 0.85;
+        const MAX_OBS_SPEED = 1.75;
+        const SPEED_STEP = 0.009;
+        const BASE_SPAWN_INTERVAL = 48;
+        const MIN_SPAWN_INTERVAL = 26;
+        const SPAWN_STEP = 0.35;
 
         let currentObsSpeed = BASE_OBS_SPEED;
         let spawnInterval = BASE_SPAWN_INTERVAL;
@@ -1396,7 +1396,7 @@
             if (key === 'd' || e.key === 'ArrowRight') setHoldRight(false);
         });
 
-        // --- 9. 장애물 & 난이도 하향된 패턴 생성 ---
+        // --- 9. 장애물 & 공정한 패턴 생성 ---
         function createBuoy(isTall) {
             const g = new THREE.Group();
             const redMat = new THREE.MeshStandardMaterial({ color: '#d90429', flatShading: true });
@@ -1454,13 +1454,11 @@
             const pattern = Math.random();
 
             if (exp >= 20 && pattern < 0.35) {
-                // 20점 이상에서만 가끔 2개 레인 막기
                 for (let l = 0; l < 3; l++) {
                     if (l !== safeLane) spawnSingleObstacle(l, -85, false);
                 }
                 spawnCoinLine(safeLane, -82, 5, false);
             } else {
-                // 기본: 1개 레인 장애물 + 코인 줄 (여유로운 진행)
                 const obsLane = (safeLane + 1) % 3;
                 spawnSingleObstacle(obsLane, -85, false);
                 spawnCoinLine(safeLane, -82, 5, false);
