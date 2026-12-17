@@ -590,29 +590,30 @@
         /* 가로 모드(Landscape) 전용 최적화 */
         @media (orientation: landscape) {
             #mobile-controls {
-                bottom: calc(16px + env(safe-area-inset-bottom));
-                padding: 0 calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));
+                bottom: calc(20px + env(safe-area-inset-bottom));
+                padding: 0 calc(32px + env(safe-area-inset-right)) 0 calc(32px + env(safe-area-inset-left));
             }
             .move-pad {
-                gap: 24px;
+                gap: 64px;
             }
             .action-pad {
                 flex-direction: row-reverse;
-                gap: 20px;
+                gap: 32px;
                 align-items: flex-end;
             }
             .touch-btn {
-                width: 72px;
-                height: 72px;
-                font-size: 26px;
+                width: 92px;
+                height: 92px;
+                font-size: 32px;
             }
             #btn-jump {
-                width: 82px;
-                height: 82px;
+                width: 96px;
+                height: 96px;
             }
             #btn-down {
-                width: 72px;
-                height: 60px;
+                width: 88px;
+                height: 68px;
+                font-size: 14px;
             }
         }
 
