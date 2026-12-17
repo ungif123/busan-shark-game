@@ -587,6 +587,35 @@
             }
         }
 
+        /* 가로 모드(Landscape) 전용 최적화 */
+        @media (orientation: landscape) {
+            #mobile-controls {
+                bottom: calc(16px + env(safe-area-inset-bottom));
+                padding: 0 calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));
+            }
+            .move-pad {
+                gap: 24px;
+            }
+            .action-pad {
+                flex-direction: row-reverse;
+                gap: 20px;
+                align-items: flex-end;
+            }
+            .touch-btn {
+                width: 72px;
+                height: 72px;
+                font-size: 26px;
+            }
+            #btn-jump {
+                width: 82px;
+                height: 82px;
+            }
+            #btn-down {
+                width: 72px;
+                height: 60px;
+            }
+        }
+
         /* 게임 오버 패널 */
         #gameover-panel {
             position: absolute;
