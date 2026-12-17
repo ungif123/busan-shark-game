@@ -102,7 +102,7 @@
             display: flex;
             gap: 16px;
             align-items: stretch;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
             justify-content: center;
             width: 100%;
@@ -168,6 +168,13 @@
             color: #90e0ef;
         }
 
+        .lobby-wallet {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #ffd166;
+            font-weight: bold;
+        }
+
         #ranking-list {
             list-style: none;
             padding: 0;
@@ -191,24 +198,164 @@
         .rank-2 { color: #e0e1dd; font-weight: bold; }
         .rank-3 { color: #e09f3e; font-weight: bold; }
 
-        #start-btn {
-            padding: 13px 52px;
-            font-size: clamp(20px, 4.5vw, 26px);
+        .lobby-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        #start-btn, #shop-open-btn {
+            padding: 13px 40px;
+            font-size: clamp(18px, 4vw, 24px);
             font-weight: bold;
-            color: #071928;
-            background-color: #00f5d4;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 20px #00f5d4;
             transition: all 0.2s;
             touch-action: manipulation;
+        }
+
+        #start-btn {
+            color: #071928;
+            background-color: #00f5d4;
+            box-shadow: 0 0 20px #00f5d4;
         }
 
         #start-btn:hover {
             background-color: #fff;
             box-shadow: 0 0 40px #fff;
             transform: scale(1.05);
+        }
+
+        #shop-open-btn {
+            color: #071928;
+            background-color: #ffd166;
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.7);
+        }
+
+        #shop-open-btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* 상점 모달 */
+        #shop-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(3, 12, 24, 0.88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 40;
+            padding: 16px;
+            backdrop-filter: blur(8px);
+        }
+
+        .shop-card {
+            background: rgba(0, 22, 42, 0.96);
+            border: 2px solid #ffd166;
+            border-radius: 18px;
+            padding: 20px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            color: #e0f7fa;
+            box-shadow: 0 0 30px rgba(255, 209, 102, 0.25);
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .shop-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd166;
+        }
+
+        .shop-coins {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.12);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+        }
+
+        .shop-section-title {
+            font-size: 15px;
+            color: #00f5d4;
+            font-weight: bold;
+            margin: 12px 0 8px 0;
+        }
+
+        .shop-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .shop-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .shop-item-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .shop-item-desc {
+            font-size: 12px;
+            color: #90e0ef;
+        }
+
+        .shop-buy-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            background: #ffd166;
+            color: #071928;
+            transition: transform 0.1s;
+        }
+
+        .shop-buy-btn:active { transform: scale(0.95); }
+        .shop-buy-btn.equipped { background: #00f5d4; color: #071928; }
+        .shop-buy-btn.equip { background: #4cc9f0; color: #071928; }
+        .shop-buy-btn.disabled { background: #495057; color: #adb5bd; cursor: not-allowed; }
+
+        #shop-close-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            border-radius: 12px;
+            border: 2px solid #00f5d4;
+            background: rgba(0, 245, 212, 0.15);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         /* 인게임 HUD */
@@ -235,9 +382,15 @@
             margin-top: 2px;
         }
 
+        #shield-hud {
+            color: #4cc9f0;
+            font-size: clamp(14px, 3vw, 17px);
+            margin-top: 2px;
+        }
+
         #jump-indicator {
             position: absolute;
-            top: calc(96px + env(safe-area-inset-top));
+            top: calc(118px + env(safe-area-inset-top));
             left: 16px;
             color: #ffb703;
             font-size: clamp(12px, 2.8vw, 15px);
@@ -248,7 +401,7 @@
 
         #magnet-bar-wrap {
             position: absolute;
-            top: calc(122px + env(safe-area-inset-top));
+            top: calc(144px + env(safe-area-inset-top));
             left: 16px;
             width: 140px;
             display: none;
@@ -536,6 +689,7 @@
                 <div class="panel-title">⚓ 선장 닉네임</div>
                 <input type="text" id="nickname-input" maxlength="10" placeholder="닉네임 입력 (최대 10자)">
                 <div class="nickname-hint">미입력 시 '항해사'로 출항합니다</div>
+                <div class="lobby-wallet">보유 코인: 🪙 <span id="lobby-coin-total">0</span> &nbsp;|&nbsp; 🛡️ <span id="lobby-shield-count">0</span>개</div>
             </div>
 
             <div class="ranking-box">
@@ -544,7 +698,25 @@
             </div>
         </div>
 
-        <button id="start-btn">질주 시작</button>
+        <div class="lobby-buttons">
+            <button id="start-btn">질주 시작</button>
+            <button id="shop-open-btn" type="button">🛒 상점</button>
+        </div>
+    </div>
+
+    <!-- 상점 모달 -->
+    <div id="shop-modal">
+        <div class="shop-card">
+            <div class="shop-header">
+                <div class="shop-title">🛒 선장 상점</div>
+                <div class="shop-coins">🪙 <span id="shop-coin-total">0</span></div>
+            </div>
+            <div class="shop-section-title">⛵ 배 스킨</div>
+            <div id="shop-skins-list"></div>
+            <div class="shop-section-title">⚡ 아이템 / 업그레이드</div>
+            <div id="shop-items-list"></div>
+            <button id="shop-close-btn" type="button">닫기</button>
+        </div>
     </div>
 
     <div id="ui-layer">
@@ -552,6 +724,7 @@
             <div id="player-tag">선장: <span id="current-nickname">항해사</span></div>
             <div>점수: <span id="exp-value">0</span></div>
             <div id="coin-hud">🪙 <span id="coin-value">0</span></div>
+            <div id="shield-hud">🛡️ 방패: <span id="shield-value">0</span></div>
         </div>
         <div id="jump-indicator">점프: ● ●</div>
         <div id="magnet-bar-wrap">
@@ -656,11 +829,177 @@
                 playTone(440, 880, 0.18, 'triangle', 0.12);
                 setTimeout(() => playTone(660, 1320, 0.22, 'sine', 0.1), 100);
             },
+            shieldBreak: () => {
+                playTone(700, 200, 0.25, 'square', 0.12);
+                setTimeout(() => playTone(520, 160, 0.2, 'triangle', 0.1), 60);
+            },
+            buy: () => {
+                playTone(587, 880, 0.12, 'triangle', 0.12);
+                setTimeout(() => playTone(880, 1174, 0.16, 'sine', 0.12), 90);
+            },
             gameover: () => {
                 playTone(300, 90, 0.35, 'sawtooth', 0.14);
                 setTimeout(() => playTone(180, 60, 0.4, 'square', 0.1), 150);
             }
         };
+
+        // --- 상점 & 영구 재화 시스템 ---
+        const SHOP_STORAGE_KEY = 'bukang_avoid_3d_shop_v1';
+        const BOAT_SKINS = [
+            { id: 'wood', name: '기본 목선', desc: '든든한 기본 나무 범선', price: 0, hull: '#8b5a2b', mast: '#5c4033', sail: '#fff8e7', emissive: '#000000' },
+            { id: 'gold', name: '황금 범선', desc: '번쩍이는 골드 선체와 돛', price: 100, hull: '#ffd166', mast: '#c9a227', sail: '#fff3b0', emissive: '#3d2c00' },
+            { id: 'neon', name: '네온 쾌속정', desc: '사이버펑크 민트/핑크 발광', price: 250, hull: '#00f5d4', mast: '#ff006e', sail: '#e0fbfc', emissive: '#003833' }
+        ];
+
+        let shopData = {
+            coins: 0,
+            ownedSkins: ['wood'],
+            equippedSkin: 'wood',
+            shields: 0,
+            magnetUpgraded: false
+        };
+
+        function loadShopData() {
+            try {
+                const raw = localStorage.getItem(SHOP_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    shopData = {
+                        coins: typeof parsed.coins === 'number' ? parsed.coins : 0,
+                        ownedSkins: Array.isArray(parsed.ownedSkins) ? parsed.ownedSkins : ['wood'],
+                        equippedSkin: typeof parsed.equippedSkin === 'string' ? parsed.equippedSkin : 'wood',
+                        shields: typeof parsed.shields === 'number' ? parsed.shields : 0,
+                        magnetUpgraded: !!parsed.magnetUpgraded
+                    };
+                }
+            } catch (e) {}
+            if (!shopData.ownedSkins.includes('wood')) shopData.ownedSkins.push('wood');
+        }
+        function saveShopData() {
+            try { localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(shopData)); } catch (e) {}
+            updateWalletUI();
+        }
+        loadShopData();
+
+        const lobbyCoinTotalEl = document.getElementById('lobby-coin-total');
+        const lobbyShieldCountEl = document.getElementById('lobby-shield-count');
+        const shopCoinTotalEl = document.getElementById('shop-coin-total');
+        const shieldValueSpan = document.getElementById('shield-value');
+        const shopModal = document.getElementById('shop-modal');
+        const shopOpenBtn = document.getElementById('shop-open-btn');
+        const shopCloseBtn = document.getElementById('shop-close-btn');
+        const shopSkinsList = document.getElementById('shop-skins-list');
+        const shopItemsList = document.getElementById('shop-items-list');
+
+        function updateWalletUI() {
+            lobbyCoinTotalEl.innerText = shopData.coins;
+            lobbyShieldCountEl.innerText = shopData.shields;
+            shopCoinTotalEl.innerText = shopData.coins;
+            shieldValueSpan.innerText = shopData.shields;
+        }
+
+        function renderShop() {
+            updateWalletUI();
+            shopSkinsList.innerHTML = '';
+            BOAT_SKINS.forEach(skin => {
+                const owned = shopData.ownedSkins.includes(skin.id);
+                const equipped = shopData.equippedSkin === skin.id;
+                const row = document.createElement('div');
+                row.className = 'shop-item';
+
+                const info = document.createElement('div');
+                info.className = 'shop-item-info';
+                info.innerHTML = `<div class="shop-item-name">${skin.name}</div><div class="shop-item-desc">${skin.desc}</div>`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'shop-buy-btn';
+                if (equipped) {
+                    btn.innerText = '장착 중';
+                    btn.classList.add('equipped');
+                } else if (owned) {
+                    btn.innerText = '장착하기';
+                    btn.classList.add('equip');
+                    btn.onclick = () => {
+                        initAudio(); sfx.move();
+                        shopData.equippedSkin = skin.id;
+                        saveShopData();
+                        applyBoatSkin(skin.id);
+                        renderShop();
+                    };
+                } else {
+                    btn.innerText = `🪙 ${skin.price}`;
+                    if (shopData.coins < skin.price) btn.classList.add('disabled');
+                    btn.onclick = () => {
+                        if (shopData.coins < skin.price) return;
+                        initAudio(); sfx.buy();
+                        shopData.coins -= skin.price;
+                        shopData.ownedSkins.push(skin.id);
+                        shopData.equippedSkin = skin.id;
+                        saveShopData();
+                        applyBoatSkin(skin.id);
+                        renderShop();
+                    };
+                }
+                row.appendChild(info);
+                row.appendChild(btn);
+                shopSkinsList.appendChild(row);
+            });
+
+            shopItemsList.innerHTML = '';
+            // 방패 1회권
+            const shieldRow = document.createElement('div');
+            shieldRow.className = 'shop-item';
+            shieldRow.innerHTML = `<div class="shop-item-info"><div class="shop-item-name">🛡️ 방패 1회권 (보유: ${shopData.shields}개)</div><div class="shop-item-desc">장애물 충돌 시 1번 무적으로 방어합니다</div></div>`;
+            const shieldBtn = document.createElement('button');
+            shieldBtn.type = 'button';
+            shieldBtn.className = 'shop-buy-btn' + (shopData.coins < 50 ? ' disabled' : '');
+            shieldBtn.innerText = '🪙 50';
+            shieldBtn.onclick = () => {
+                if (shopData.coins < 50) return;
+                initAudio(); sfx.buy();
+                shopData.coins -= 50;
+                shopData.shields += 1;
+                saveShopData();
+                renderShop();
+            };
+            shieldRow.appendChild(shieldBtn);
+            shopItemsList.appendChild(shieldRow);
+
+            // 자석 지속시간 UP
+            const magRow = document.createElement('div');
+            magRow.className = 'shop-item';
+            magRow.innerHTML = `<div class="shop-item-info"><div class="shop-item-name">🧲 자석 지속시간 UP</div><div class="shop-item-desc">자석 효과가 7초 → 12초로 영구 연장됩니다</div></div>`;
+            const magBtn = document.createElement('button');
+            magBtn.type = 'button';
+            magBtn.className = 'shop-buy-btn';
+            if (shopData.magnetUpgraded) {
+                magBtn.innerText = '구매 완료';
+                magBtn.classList.add('equipped');
+            } else {
+                magBtn.innerText = '🪙 150';
+                if (shopData.coins < 150) magBtn.classList.add('disabled');
+                magBtn.onclick = () => {
+                    if (shopData.coins < 150) return;
+                    initAudio(); sfx.buy();
+                    shopData.coins -= 150;
+                    shopData.magnetUpgraded = true;
+                    saveShopData();
+                    renderShop();
+                };
+            }
+            magRow.appendChild(magBtn);
+            shopItemsList.appendChild(magRow);
+        }
+
+        shopOpenBtn.addEventListener('click', () => {
+            initAudio(); sfx.move();
+            renderShop();
+            shopModal.style.display = 'flex';
+        });
+        shopCloseBtn.addEventListener('click', () => {
+            shopModal.style.display = 'none';
+        });
 
         // --- 0. 영구 랭킹 저장 시스템 (4중 저장) ---
         const RANKING_STORAGE_KEY = 'bukang_avoid_3d_rankings_v3';
@@ -987,26 +1326,39 @@
             });
         }
 
-        // --- 4. 플레이어 (배) ---
+        // --- 4. 플레이어 (배 + 스킨 적용) ---
+        let hullMatRef, mastMatRef, sailMatRef;
         function createBoat() {
             const g = new THREE.Group();
-            const hullMat = new THREE.MeshStandardMaterial({ color: '#8b5a2b', flatShading: true });
-            const back = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.6, 1.6), hullMat);
+            hullMatRef = new THREE.MeshStandardMaterial({ color: '#8b5a2b', flatShading: true });
+            const back = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.6, 1.6), hullMatRef);
             back.position.set(0, 0.3, 0.4); g.add(back);
-            const front = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.2, 4), hullMat);
+            const front = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.2, 4), hullMatRef);
             front.rotation.x = -Math.PI / 2; front.rotation.z = Math.PI / 4;
             front.scale.set(1, 1, 0.6); front.position.set(0, 0.3, -0.8); g.add(front);
-            const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2), new THREE.MeshStandardMaterial({ color: '#5c4033' }));
+            mastMatRef = new THREE.MeshStandardMaterial({ color: '#5c4033' });
+            const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2), mastMatRef);
             mast.position.set(0, 1.3, 0.2); g.add(mast);
-            const sail = new THREE.Mesh(new THREE.ConeGeometry(0.8, 1.6, 3), new THREE.MeshStandardMaterial({ color: '#fff8e7', flatShading: true }));
+            sailMatRef = new THREE.MeshStandardMaterial({ color: '#fff8e7', flatShading: true });
+            const sail = new THREE.Mesh(new THREE.ConeGeometry(0.8, 1.6, 3), sailMatRef);
             sail.position.set(0, 1.2, -0.1); sail.rotation.y = -Math.PI / 2; g.add(sail);
             return g;
+        }
+
+        function applyBoatSkin(skinId) {
+            const skin = BOAT_SKINS.find(s => s.id === skinId) || BOAT_SKINS[0];
+            if (!hullMatRef) return;
+            hullMatRef.color.set(skin.hull);
+            hullMatRef.emissive.set(skin.emissive);
+            mastMatRef.color.set(skin.mast);
+            sailMatRef.color.set(skin.sail);
         }
 
         const lanes = [-3, 0, 3];
         let currentLane = 1;
         const playerBaseY = 0;
         const player = createBoat();
+        applyBoatSkin(shopData.equippedSkin);
         player.position.set(lanes[currentLane], playerBaseY, 5);
         scene.add(player);
 
@@ -1110,6 +1462,7 @@
         let spawnTimer = 0;
         let wakeTimer = 0;
         let themeMilestone = 0;
+        let invulnTimer = 0;
 
         let isJumping = false;
         let jumpCount = 0;
@@ -1122,18 +1475,20 @@
         let duckTimer = 0;
 
         let magnetTimer = 0;
-        const MAGNET_DURATION = 420; // 약 7초 (60fps 기준)
+        function getMagnetDuration() {
+            return shopData.magnetUpgraded ? 720 : 420; // 12초 or 7초
+        }
 
         const keysHeld = { left: false, right: false };
         let laneMoveTimer = 0;
         const laneMoveDelay = 10;
 
-        // 속도 쾌적 + 패턴 공정 밸런스
+        // 속도 쾌적 + 장애물 조금 더 자주 나오는 밸런스
         const BASE_OBS_SPEED = 0.85;
-        const MAX_OBS_SPEED = 1.75;
+        const MAX_OBS_SPEED = 1.78;
         const SPEED_STEP = 0.009;
-        const BASE_SPAWN_INTERVAL = 48;
-        const MIN_SPAWN_INTERVAL = 26;
+        const BASE_SPAWN_INTERVAL = 38;
+        const MIN_SPAWN_INTERVAL = 21;
         const SPAWN_STEP = 0.35;
 
         let currentObsSpeed = BASE_OBS_SPEED;
@@ -1259,6 +1614,7 @@
             spawnTimer = 0;
             wakeTimer = 0;
             themeMilestone = 0;
+            invulnTimer = 0;
             currentLane = 1;
             isJumping = false;
             jumpCount = 0;
@@ -1274,7 +1630,9 @@
             spawnInterval = BASE_SPAWN_INTERVAL;
             adjustCameraForScreen();
             applyOceanTheme(oceanThemes[0]);
+            applyBoatSkin(shopData.equippedSkin);
 
+            player.visible = true;
             player.position.set(lanes[currentLane], playerBaseY, 5);
             player.rotation.set(0, 0, 0);
             player.scale.set(1, 1, 1);
@@ -1284,6 +1642,7 @@
 
             expValueSpan.innerText = exp;
             coinValueSpan.innerText = coinCount;
+            updateWalletUI();
             updateJumpUI();
             updateBestHud();
             gameoverPanel.style.display = 'none';
@@ -1396,7 +1755,7 @@
             if (key === 'd' || e.key === 'ArrowRight') setHoldRight(false);
         });
 
-        // --- 9. 장애물 & 공정한 패턴 생성 ---
+        // --- 9. 장애물 & 패턴 생성 (2단 장애물 활성화) ---
         function createBuoy(isTall) {
             const g = new THREE.Group();
             const redMat = new THREE.MeshStandardMaterial({ color: '#d90429', flatShading: true });
@@ -1438,7 +1797,7 @@
 
         function spawnSingleObstacle(laneIdx, zPos, forceTall = null) {
             const rand = Math.random();
-            const isTall = forceTall !== null ? forceTall : (exp >= 20 && Math.random() < 0.25);
+            const isTall = forceTall !== null ? forceTall : (exp >= 15 && Math.random() < 0.3);
             let mesh, type;
             if (rand < 0.33) { mesh = createBuoy(isTall); type = '부표'; }
             else if (rand < 0.66) { mesh = createJellyfish(isTall); type = '해파리'; }
@@ -1453,19 +1812,23 @@
             const safeLane = Math.floor(Math.random() * 3);
             const pattern = Math.random();
 
-            if (exp >= 20 && pattern < 0.35) {
+            if (exp >= 10 && pattern < 0.45) {
                 for (let l = 0; l < 3; l++) {
-                    if (l !== safeLane) spawnSingleObstacle(l, -85, false);
+                    if (l !== safeLane) spawnSingleObstacle(l, -85, null);
                 }
                 spawnCoinLine(safeLane, -82, 5, false);
             } else {
                 const obsLane = (safeLane + 1) % 3;
-                spawnSingleObstacle(obsLane, -85, false);
+                spawnSingleObstacle(obsLane, -85, null);
                 spawnCoinLine(safeLane, -82, 5, false);
+                if (exp >= 5 && Math.random() < 0.45) {
+                    const thirdLane = (safeLane + 2) % 3;
+                    spawnSingleObstacle(thirdLane, -92, null);
+                }
             }
 
             if (magnetTimer <= 0 && Math.random() < 0.22) {
-                spawnMagnet(safeLane, -94);
+                spawnMagnet(safeLane, -96);
             }
         }
 
@@ -1486,14 +1849,34 @@
             setTimeout(() => zoneBanner.style.opacity = '0', 2200);
         }
 
+        function handleObstacleHit(obs, obsIndex) {
+            if (invulnTimer > 0) return;
+            if (shopData.shields > 0) {
+                shopData.shields -= 1;
+                saveShopData();
+                invulnTimer = 90; // 약 1.5초 무적
+                sfx.shieldBreak();
+                showZoneBanner('🛡️ 방패가 충격을 막아냈습니다!');
+                for (let k = 0; k < 14; k++) {
+                    spawnParticle(player.position.x, player.position.y + 0.6, player.position.z, 0x4cc9f0, 1.2, 0.14);
+                }
+                scene.remove(obs.mesh);
+                obstacles.splice(obsIndex, 1);
+                return;
+            }
+            handleGameOver(obs.type);
+        }
+
         function handleGameOver(obsType) {
             isGameOver = true;
+            player.visible = true;
             sfx.gameover();
             setHoldLeft(false); setHoldRight(false);
             mobileControls.style.display = 'none';
             magnetBarWrap.style.display = 'none';
             messageDisplay.innerHTML = obsType === '부표' ? "부표에 걸렸습니다!" : (obsType === '해파리' ? "해파리에 걸렸습니다!" : "상어에게 먹혔습니다!");
             messageDisplay.style.color = "#d90429";
+            saveShopData();
             saveScoreToRanking(playerNickname, exp);
             gameoverPanel.style.display = 'flex';
         }
@@ -1506,6 +1889,7 @@
             jumpIndicator.style.display = 'none';
             bestHud.style.display = 'none';
             mobileControls.style.display = 'none';
+            updateWalletUI();
             syncAllRankings();
             lobbyScreen.style.display = 'flex';
         });
@@ -1545,6 +1929,12 @@
             }
 
             if (!isGameOver) {
+                if (invulnTimer > 0) {
+                    invulnTimer -= dt;
+                    player.visible = Math.floor(invulnTimer / 5) % 2 === 0;
+                    if (invulnTimer <= 0) player.visible = true;
+                }
+
                 laneMarkerGroup.position.z += currentObsSpeed * 0.55 * dt;
                 if (laneMarkerGroup.position.z > 4) laneMarkerGroup.position.z %= 4;
 
@@ -1570,7 +1960,7 @@
                 if (magnetTimer > 0) {
                     magnetTimer -= dt;
                     magnetBarWrap.style.display = 'block';
-                    magnetBarFill.style.width = `${Math.max(0, (magnetTimer / MAGNET_DURATION) * 100)}%`;
+                    magnetBarFill.style.width = `${Math.max(0, (magnetTimer / getMagnetDuration()) * 100)}%`;
                     if (magnetTimer <= 0) magnetBarWrap.style.display = 'none';
                 }
 
@@ -1622,6 +2012,7 @@
                     const dist = c.mesh.position.distanceTo(new THREE.Vector3(player.position.x, player.position.y + 0.7, player.position.z));
                     if (dist < 1.55) {
                         coinCount++;
+                        shopData.coins++;
                         coinValueSpan.innerText = coinCount;
                         addScore(1);
                         sfx.coin();
@@ -1641,9 +2032,9 @@
                     p.mesh.rotation.x += 0.05 * dt;
                     const dist = p.mesh.position.distanceTo(new THREE.Vector3(player.position.x, player.position.y + 0.7, player.position.z));
                     if (dist < 1.8) {
-                        magnetTimer = MAGNET_DURATION;
+                        magnetTimer = getMagnetDuration();
                         sfx.magnet();
-                        showZoneBanner('🧲 코인 자석 발동! (7초)');
+                        showZoneBanner(`🧲 코인 자석 발동! (${shopData.magnetUpgraded ? 12 : 7}초)`);
                         for (let k = 0; k < 10; k++) spawnParticle(p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 0x4cc9f0, 0.9, 0.12);
                         scene.remove(p.mesh);
                         powerups.splice(i, 1);
@@ -1663,7 +2054,8 @@
                     const requiredClearHeight = obs.isTall ? 3.05 : 1.45;
                     if (Math.abs(obs.mesh.position.z - player.position.z) < 1.4) {
                         if (obs.lane === currentLane && player.position.y < requiredClearHeight) {
-                            handleGameOver(obs.type);
+                            handleObstacleHit(obs, i);
+                            continue;
                         }
                     }
                     if (!obs.passed && obs.mesh.position.z > player.position.z + 1.5) {
@@ -1689,6 +2081,7 @@
             adjustCameraForScreen();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
+        updateWalletUI();
         requestAnimationFrame(animate);
     </script>
 </body>
