@@ -1128,12 +1128,13 @@
         let laneMoveTimer = 0;
         const laneMoveDelay = 10;
 
-        const BASE_OBS_SPEED = 0.85;
-        const MAX_OBS_SPEED = 1.85;
-        const SPEED_STEP = 0.008;
-        const BASE_SPAWN_INTERVAL = 44;
-        const MIN_SPAWN_INTERVAL = 22;
-        const SPAWN_STEP = 0.35;
+        // 난이도 하향 조정된 수치
+        const BASE_OBS_SPEED = 0.60;
+        const MAX_OBS_SPEED = 1.40;
+        const SPEED_STEP = 0.005;
+        const BASE_SPAWN_INTERVAL = 64;
+        const MIN_SPAWN_INTERVAL = 34;
+        const SPAWN_STEP = 0.25;
 
         let currentObsSpeed = BASE_OBS_SPEED;
         let spawnInterval = BASE_SPAWN_INTERVAL;
@@ -1234,12 +1235,12 @@
             spawnInterval = Math.max(MIN_SPAWN_INTERVAL, spawnInterval - SPAWN_STEP * amount);
 
             if (camera.fov < baseFov + 10) {
-                camera.fov += 0.08 * amount;
+                camera.fov += 0.06 * amount;
                 camera.updateProjectionMatrix();
             }
 
-            if (Math.floor(exp / 25) > themeMilestone) {
-                themeMilestone = Math.floor(exp / 25);
+            if (Math.floor(exp / 30) > themeMilestone) {
+                themeMilestone = Math.floor(exp / 30);
                 const nextTheme = oceanThemes[themeMilestone % oceanThemes.length];
                 applyOceanTheme(nextTheme);
                 showZoneBanner(nextTheme.banner);
@@ -1395,7 +1396,7 @@
             if (key === 'd' || e.key === 'ArrowRight') setHoldRight(false);
         });
 
-        // --- 9. 장애물 & 서브웨이 서퍼 패턴 생성 ---
+        // --- 9. 장애물 & 난이도 하향된 패턴 생성 ---
         function createBuoy(isTall) {
             const g = new THREE.Group();
             const redMat = new THREE.MeshStandardMaterial({ color: '#d90429', flatShading: true });
@@ -1437,7 +1438,7 @@
 
         function spawnSingleObstacle(laneIdx, zPos, forceTall = null) {
             const rand = Math.random();
-            const isTall = forceTall !== null ? forceTall : (exp >= 5 && Math.random() < 0.35);
+            const isTall = forceTall !== null ? forceTall : (exp >= 20 && Math.random() < 0.25);
             let mesh, type;
             if (rand < 0.33) { mesh = createBuoy(isTall); type = '부표'; }
             else if (rand < 0.66) { mesh = createJellyfish(isTall); type = '해파리'; }
@@ -1452,24 +1453,20 @@
             const safeLane = Math.floor(Math.random() * 3);
             const pattern = Math.random();
 
-            if (pattern < 0.45) {
+            if (exp >= 20 && pattern < 0.35) {
+                // 20점 이상에서만 가끔 2개 레인 막기
                 for (let l = 0; l < 3; l++) {
-                    if (l !== safeLane) spawnSingleObstacle(l, -85);
+                    if (l !== safeLane) spawnSingleObstacle(l, -85, false);
                 }
-                spawnCoinLine(safeLane, -82, 5, false);
-            } else if (pattern < 0.80) {
-                const obsLane = (safeLane + 1) % 3;
-                spawnSingleObstacle(obsLane, -85, false);
-                spawnCoinLine(obsLane, -82, 3, true);
                 spawnCoinLine(safeLane, -82, 5, false);
             } else {
-                for (let l = 0; l < 3; l++) {
-                    spawnSingleObstacle(l, -85, l === safeLane ? false : true);
-                }
-                spawnCoinLine(safeLane, -85, 3, true);
+                // 기본: 1개 레인 장애물 + 코인 줄 (여유로운 진행)
+                const obsLane = (safeLane + 1) % 3;
+                spawnSingleObstacle(obsLane, -85, false);
+                spawnCoinLine(safeLane, -82, 5, false);
             }
 
-            if (magnetTimer <= 0 && Math.random() < 0.18) {
+            if (magnetTimer <= 0 && Math.random() < 0.22) {
                 spawnMagnet(safeLane, -94);
             }
         }
