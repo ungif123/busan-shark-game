@@ -559,6 +559,34 @@
             background: rgba(76, 201, 240, 0.55);
         }
 
+        /* 태블릿(768px 이상) 전용 버튼 크기 & 간격 확대 */
+        @media (min-width: 768px) {
+            #mobile-controls {
+                padding: 0 36px;
+                bottom: calc(36px + env(safe-area-inset-bottom));
+            }
+            .move-pad {
+                gap: 68px;
+            }
+            .action-pad {
+                gap: 28px;
+            }
+            .touch-btn {
+                width: 96px;
+                height: 96px;
+                font-size: 34px;
+            }
+            #btn-jump {
+                width: 100px;
+                height: 100px;
+            }
+            #btn-down {
+                width: 92px;
+                height: 68px;
+                font-size: 15px;
+            }
+        }
+
         /* 게임 오버 패널 */
         #gameover-panel {
             position: absolute;
